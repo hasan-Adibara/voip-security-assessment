@@ -1,0 +1,32 @@
+# VoIP security assessment lab -- SIP assertion audit, ~20 minutes.
+# Offline for the auditor; the optional Asterisk service gives you a real
+# PBX to capture the dialogs from. Lab network only -- never point tooling
+# at a production PBX or SIP trunk.
+#
+# SETUP:
+#   1. python v5-poc\voip-security-assessment-poc.py --selftest
+#   2. Stand up the lab PBX and capture real-shaped dialogs:
+#        docker compose up -d        (Asterisk on 5060, lab-only)
+#        docker exec -it voip-lab-asterisk asterisk -rvvv
+#        # register two PJSIP endpoints (pjsip.conf below), dial out with a
+#        # manipulated From/P-Asserted-Identity via PJSIP_HEADER in dialplan
+#        # capture: tcpdump -A -s0 port 5060 > sip.log  (inside the lab net)
+#   3. Paste your captured INVITE/REGISTER blocks into MESSAGES in the POC
+#      and re-run: every [CRIT] is an assertion your PBX accepted on faith.
+#
+# MINIMAL pjsip.conf for the lab (two extensions, one allowed CLI each):
+#   [2001] type=endpoint, auth user 2001, aors 2001
+#   [2002] type=endpoint, auth user 2002, aors 2002
+#   outbound route: international via a stub SIP trunk (never dial real)
+#
+# WHAT THIS LAB TEACHES: identity in SIP is written, not proven; the class-
+# of-service table is the money control, and the audit is a text diff
+# between what an extension asserted and what it was allowed to assert.
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    container_name: voip-lab-asterisk
+    ports:
+      - "5060:5060/udp"
+      - "10000-10100:10000-10100/udp"
+    command: -vvv
