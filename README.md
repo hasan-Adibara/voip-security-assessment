@@ -133,13 +133,13 @@ On the embedded fixture it flags one forged asserted CLI on extension 2001, mark
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
 
-## The senior layer
+## Beyond the method
 
-### Where it breaks at scale
+### Where the method runs out
 SIP exposure scanning finds the extensions; the senior surface is *the signaling trust model* — which peers can register, which trunks accept calls from where, and what a registered endpoint is allowed to do beyond placing calls (transfer, conference bridge access, voicemail of other users). At scale the estate's PBX is an identity system wearing a phone system's clothes.
 
-### The advanced variant
+### Past the playbook
 Three lines past scanning: *toll-fraud economics* (the actual arbitrage paths through this estate's dial plan — test the routes a compromised desk phone or an unregistered softphone can reach, and price the finding in the carrier rates the client pays), *registration and credential attacks priced correctly* (extension enumeration, password spray on the SIP registrar, the provisioning portal that provisions), and *the media path* (SRTP actually on, or negotiated down; the RTP interception position that the signaling plane implies). The advanced report connects VoIP compromise to the corporate attack path — many estates let the voice VLAN reach the data VLAN "for the phones' management interface."
 
-### The hand-off
+### Hand-offs
 The voice-VLAN-to-data-VLAN bridging pairs with `network-segmentation-review`; the signaling-plane trust model parallels `ss7-diameter-security-notes` at interconnect scale; the dial-plan economics connect to `telco-security-notes`.
